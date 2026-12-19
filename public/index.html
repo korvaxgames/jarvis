@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS — FABY BELL</title><meta name="description" content="Jarvis pessoal da FABY BELL, assistente de voz da KORVAX."><style>
+*{box-sizing:border-box}body{margin:0;background:#020617;color:#e2e8f0;font-family:Arial,sans-serif;min-height:100vh;background:radial-gradient(circle at 50% 28%,#123a7a,#020617 55%)}
+main{max-width:900px;margin:auto;padding:24px 18px 50px;text-align:center}h1{letter-spacing:.35em;font-size:clamp(34px,9vw,72px);margin:10px}.sub{color:#93c5fd;letter-spacing:.2em}
+.core{width:230px;height:230px;margin:34px auto;border-radius:50%;border:3px solid #38bdf8;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 45px #0284c7,inset 0 0 45px #0369a1;animation:pulse 2.4s infinite;background:radial-gradient(circle,#082f49,#020617 70%)}
+.core span{font-size:54px}.core.listening{border-color:#facc15;box-shadow:0 0 60px #eab308}@keyframes pulse{50%{transform:scale(1.04)}}
+#status{color:#bae6fd;min-height:24px}#reply{background:#0f172acc;border:1px solid #1d4ed8;border-radius:18px;padding:18px;text-align:left;min-height:76px;line-height:1.5}
+.row{display:flex;gap:10px;margin:16px 0}input{flex:1;padding:15px;border-radius:14px;border:1px solid #334155;background:#0f172a;color:white;font-size:16px}button{padding:14px 18px;border:0;border-radius:14px;background:#0284c7;color:white;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.grid button{background:#111827;border:1px solid #1e40af}
+section{text-align:left;background:#0f172acc;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px}li{margin:10px 0}.done{text-decoration:line-through;color:#94a3b8}small{color:#94a3b8}
+</style></head><body><main>
+<div class="sub">KORVAX SYSTEM</div><h1>JARVIS</h1><div>Assistente pessoal da FABY BELL</div>
+<div class="core" id="core" title="Toque e fale"><span>◉</span></div><p id="status">Toque no núcleo e fale comigo.</p>
+<div id="reply">Boa noite, FABY BELL. Sistemas online. Como posso ajudar?</div>
+<div class="row"><input id="cmd" placeholder="Digite um comando..."><button id="send">Enviar</button></div>
+<div class="grid"><button data-c="meu dia">Meu dia</button><button data-c="minhas tarefas">Tarefas</button><button data-c="meus projetos">Projetos</button><button data-c="treinar inglês">Inglês</button><button data-c="anotar ideia">Anotar ideia</button></div>
+<section><h2>Tarefas</h2><ul id="tasks"></ul><small>Diga: “adicionar tarefa gravar vídeo”.</small></section>
+<section><h2>Sistemas</h2><ul><li>Navegador próprio do Jarvis</li><li>Criador de sistemas e códigos</li><li>Servidor e nuvem</li><li>Memória, tarefas e automações</li></ul><small>Ele entra nos sistemas que você autorizar, com você digitando suas senhas nas telas oficiais.</small></section>
+</main><script>
+const $=id=>document.getElementById(id);let tasks=JSON.parse(localStorage.getItem('jarvisTasks')||'[]');
+function save(){localStorage.setItem('jarvisTasks',JSON.stringify(tasks));render()}
+function render(){$('tasks').innerHTML=tasks.length?tasks.map((t,i)=>`<li class="${t.done?'done':''}">${t.text} <button onclick="toggle(${i})">✓</button></li>`).join(''):'<li>Nenhuma tarefa ainda.</li>'}
+function toggle(i){tasks[i].done=!tasks[i].done;save()}
+function speak(text){$('reply').textContent=text;try{let u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function handle(raw){let c=raw.toLowerCase().trim();if(!c)return;
+ if(c.includes('adicionar tarefa')||c.includes('nova tarefa')){let t=raw.replace(/adicionar tarefa|nova tarefa/i,'').trim();if(t){tasks.push({text:t,done:false});save();speak('Tarefa adicionada, FABY BELL: '+t)}else speak('Qual é a tarefa?');return}
+ if(c.includes('tarefa')){speak(tasks.length?'Você tem '+tasks.filter(t=>!t.done).length+' tarefas abertas: '+tasks.filter(t=>!t.done).map(t=>t.text).join(', '):'Você não tem tarefas abertas.');return}
+ if(c.includes('projeto')){speak('Posso pesquisar, criar sistemas, escrever códigos, publicar na nuvem e entrar nos sistemas que você autorizar.');return}
+ if(c.includes('inglês')||c.includes('ingles')){speak('Vamos treinar: Can you feel it? Deep down inside. There's something awakening in me. Repete comigo, devagar.');return}
+ if(c.includes('dia')||c.includes('hoje')){speak('Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'. Você tem '+tasks.filter(t=>!t.done).length+' tarefas abertas.');return}
+ if(c.includes('ideia')){speak('Pode falar sua ideia começando com adicionar tarefa, que eu guardo aqui para você.');return}
+ if(c.includes('hora')){speak('Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.');return}
+ speak('Entendi, FABY BELL: '+raw+'. Registrei seu pedido. Para ações fora daqui, peça ao Muse no chat.');tasks.push({text:raw,done:false});save()}
+$('send').onclick=()=>{handle($('cmd').value);$('cmd').value=''};
+$('cmd').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>handle(b.dataset.c));
+$('core').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){speak('Seu navegador não liberou reconhecimento de voz aqui. Digite o comando que eu respondo falando.');return}
+ const r=new SR();r.lang='pt-BR';$('core').classList.add('listening');$('status').textContent='Ouvindo você, FABY BELL...';
+ r.onresult=e=>handle(e.results[0][0].transcript);r.onend=()=>{$('core').classList.remove('listening');$('status').textContent='Toque no núcleo e fale comigo.'};r.onerror=()=>speak('Não consegui ouvir. Tenta de novo ou digita o comando.');r.start()};
+render();
+</script></body></html>
