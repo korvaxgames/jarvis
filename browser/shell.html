@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>JARVIS BROWSER</title><style>
+body{margin:0;background:#020617;color:#e2e8f0;font-family:Arial,sans-serif}
+bar{display:flex;gap:8px;padding:10px;background:#0f172a;align-items:center}
+button{background:#1e293b;color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+input{flex:1;padding:11px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff}
+webview{width:100%;height:calc(100vh - 58px)}
+.brand{font-weight:bold;letter-spacing:.2em;color:#38bdf8}
+</style></head><body>
+<bar><span class="brand">JARVIS</span><button id="back">←</button><button id="fwd">→</button><button id="reload">↻</button>
+<input id="url" placeholder="Pesquise ou digite um site..."><button id="go">Ir</button><button id="ask">Perguntar ao Jarvis</button></bar>
+<webview id="view" src="https://duckduckgo.com"></webview>
+<script>
+const view=document.getElementById('view'),url=document.getElementById('url');
+function go(){let v=url.value.trim();if(!v)return;if(!v.includes('.')||v.includes(' '))v='https://duckduckgo.com/?q='+encodeURIComponent(v);else if(!/^https?:\/\//.test(v))v='https://'+v;view.src=v}
+document.getElementById('go').onclick=go;url.onkeydown=e=>{if(e.key==='Enter')go()};
+document.getElementById('back').onclick=()=>view.canGoBack()&&view.goBack();
+document.getElementById('fwd').onclick=()=>view.canGoForward()&&view.goForward();
+document.getElementById('reload').onclick=()=>view.reload();
+document.getElementById('ask').onclick=()=>alert('Jarvis: me diga o que você quer fazer nesta página.');
+view.addEventListener('did-navigate',e=>url.value=e.url);
+</script></body></html>
