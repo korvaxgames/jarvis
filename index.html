@@ -9,15 +9,17 @@ header{padding:16px;text-align:center;border-bottom:1px solid #1e293b}.brand{let
 <header><div class="brand">JARVIS</div><div class="sub">JARVIS BROWSER • SISTEMA KORVAX</div></header>
 <main id="chat"></main>
 <div class="orb-wrap"><button class="orb" id="orb" aria-label="Falar com o Jarvis">◉</button><div id="status">Toque na bola e fale comigo.</div></div>
-<div class="quick"><button data-q="Meu dia">Meu dia</button><button data-q="Minhas tarefas">Tarefas</button><button data-q="Cria um sistema pra mim">Criar sistema</button><button data-q="Abre o JARVIS BROWSER">JARVIS BROWSER</button><button data-q="Treinar inglês">Inglês</button></div>
+<div class="quick"><button data-q="Meu dia">Meu dia</button><button data-q="Minhas tarefas">Tarefas</button><button data-q="O que você consegue fazer?">O que você faz</button><button data-q="Abre o JARVIS BROWSER">JARVIS BROWSER</button><button data-q="Treinar inglês">Inglês</button></div>
 <div class="bar"><input id="input" placeholder="Fale ou digite para o Jarvis..." autocomplete="off"><button id="send">Enviar</button></div>
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('input'),orb=document.getElementById('orb'),statusEl=document.getElementById('status');
 let tasks=JSON.parse(localStorage.getItem('jarvisTasks')||'[]'),notes=JSON.parse(localStorage.getItem('jarvisNotes')||'[]');
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function save(){localStorage.setItem('jarvisTasks',JSON.stringify(tasks));localStorage.setItem('jarvisNotes',JSON.stringify(notes))}
+function bestVoice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pt'));const score=v=>{const n=v.name.toLowerCase();let x=0;if(n.includes('google'))x+=5;if(n.includes('francisca')||n.includes('antonio')||n.includes('antônio'))x+=4;if(n.includes('natural')||n.includes('neural')||n.includes('premium'))x+=4;if(v.lang.toLowerCase()==='pt-br')x+=3;return x};return vs.sort((a,b)=>score(b)-score(a))[0]}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
 function speak(text){add(text,'jarvis');statusEl.textContent='Jarvis falando...';orb.classList.add('speaking');
- try{const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.96;u.pitch=.9;u.onend=()=>{orb.classList.remove('speaking');statusEl.textContent='Toque na bola e fale comigo.'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){orb.classList.remove('speaking');statusEl.textContent='Toque na bola e fale comigo.'}}
+ try{const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';const v=bestVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1.05;u.onend=()=>{orb.classList.remove('speaking');statusEl.textContent='Toque na bola e fale comigo.'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){orb.classList.remove('speaking');statusEl.textContent='Toque na bola e fale comigo.'}}
 function brain(raw){const c=raw.toLowerCase();
  if(c.includes('adicionar tarefa')||c.startsWith('tarefa ')){const t=raw.replace(/adicionar tarefa|tarefa/i,'').trim();if(t){tasks.push(t);save();return 'Pronto, FABY BELL. Tarefa guardada: '+t}return 'Qual é a tarefa?'}
  if(c.includes('minhas tarefas')||c==='tarefas')return tasks.length?'Suas tarefas: '+tasks.join('; '):'Você não tem tarefas guardadas ainda. Diga: adicionar tarefa, e o que é.';
@@ -25,7 +27,8 @@ function brain(raw){const c=raw.toLowerCase();
  if(c.includes('meu dia')||c.includes('hoje'))return 'Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'. Você tem '+tasks.length+' tarefas guardadas. Manda a primeira ordem.';
  if(c.includes('hora'))return 'Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.';
  if(c.includes('browser')||c.includes('navegador'))return 'Meu navegador é o JARVIS BROWSER. Eu abro sites, pesquiso e faço tarefas nas páginas por você. Me diga qual site ou o que você quer encontrar.';
- if(c.includes('cria')||c.includes('sistema'))return 'Ordem recebida. Eu crio o sistema, escrevo o código, testo e publico na nuvem para você aprovar. Me diga o que esse sistema tem que fazer.';
+ if(c.includes('o que você')||c.includes('consegue fazer')||c.includes('você faz'))return 'Eu sou seu assistente completo, FABY BELL: falo e ouço você, guardo memória e tarefas, pesquiso e navego no JARVIS BROWSER, entro nos seus sistemas e aplicativos autorizados, respondo mensagens com sua aprovação, crio sistemas, documentos e códigos, publico na nuvem e executo suas ordens na hora.';
+ if(c.includes('cria')||c.includes('sistema'))return 'Ordem recebida. Eu faço, testo e te mostro pronto. Me diga exatamente o que você quer.';
  if(c.includes('instagram')||c.includes('whatsapp')||c.includes('patinete')||c.includes('entra')||c.includes('acessa'))return 'Com a sua ordem e a sua conta autorizada, eu entro e faço na hora. Sistema seu, ordem sua: eu executo.';
  if(c.includes('inglês')||c.includes('ingles'))return 'Vamos treinar. Can you feel it? Deep down inside. Repete comigo, devagar.';
  if(c.includes('oi')||c.includes('olá')||c.includes('ola'))return 'Olá, FABY BELL. Sistemas online. Qual é a ordem?';
