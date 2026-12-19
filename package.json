@@ -1,0 +1,1 @@
+{"description":"Jarvis pessoal da FABY BELL — sistema KORVAX","engines":{"node":">=18"},"main":"src/server.js","name":"jarvis-faby-bell","scripts":{"start":"node src/server.js"},"version":"1.0.0"}

@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: jarvis-faby-bell
+    env: node
+    plan: free
+    buildCommand: echo "JARVIS pronto"
+    startCommand: npm start
+    healthCheckPath: /health
