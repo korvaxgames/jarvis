@@ -14,7 +14,7 @@ section{text-align:left;background:#0f172acc;border:1px solid #1e293b;border-rad
 <div class="row"><input id="cmd" placeholder="Digite um comando..."><button id="send">Enviar</button></div>
 <div class="grid"><button data-c="meu dia">Meu dia</button><button data-c="minhas tarefas">Tarefas</button><button data-c="meus projetos">Projetos</button><button data-c="treinar inglês">Inglês</button><button data-c="anotar ideia">Anotar ideia</button></div>
 <section><h2>Tarefas</h2><ul id="tasks"></ul><small>Diga: “adicionar tarefa gravar vídeo”.</small></section>
-<section><h2>Projetos</h2><ul><li>FABY BELL — LIGHT WITHIN e WILD PARADISE</li><li>WILD DROP — jogo KORVAX</li><li>KORVAX Music — distribuidora e Estúdio de Voz</li><li>Método Estoque Zero — Pila Academy</li></ul></section>
+<section><h2>Sistemas</h2><ul><li>Navegador próprio do Jarvis</li><li>Criador de sistemas e códigos</li><li>Servidor e nuvem</li><li>Memória, tarefas e automações</li></ul><small>Ele entra nos sistemas que você autorizar, com você digitando suas senhas nas telas oficiais.</small></section>
 </main><script>
 const $=id=>document.getElementById(id);let tasks=JSON.parse(localStorage.getItem('jarvisTasks')||'[]');
 function save(){localStorage.setItem('jarvisTasks',JSON.stringify(tasks));render()}
@@ -24,7 +24,7 @@ function speak(text){$('reply').textContent=text;try{let u=new SpeechSynthesisUt
 function handle(raw){let c=raw.toLowerCase().trim();if(!c)return;
  if(c.includes('adicionar tarefa')||c.includes('nova tarefa')){let t=raw.replace(/adicionar tarefa|nova tarefa/i,'').trim();if(t){tasks.push({text:t,done:false});save();speak('Tarefa adicionada, FABY BELL: '+t)}else speak('Qual é a tarefa?');return}
  if(c.includes('tarefa')){speak(tasks.length?'Você tem '+tasks.filter(t=>!t.done).length+' tarefas abertas: '+tasks.filter(t=>!t.done).map(t=>t.text).join(', '):'Você não tem tarefas abertas.');return}
- if(c.includes('projeto')){speak('Seus projetos: carreira FABY BELL com LIGHT WITHIN e WILD PARADISE, jogo WILD DROP, KORVAX Music e Método Estoque Zero.');return}
+ if(c.includes('projeto')){speak('Posso pesquisar, criar sistemas, escrever códigos, publicar na nuvem e entrar nos sistemas que você autorizar.');return}
  if(c.includes('inglês')||c.includes('ingles')){speak('Vamos treinar: Can you feel it? Deep down inside. There's something awakening in me. Repete comigo, devagar.');return}
  if(c.includes('dia')||c.includes('hoje')){speak('Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'. Você tem '+tasks.filter(t=>!t.done).length+' tarefas abertas.');return}
  if(c.includes('ideia')){speak('Pode falar sua ideia começando com adicionar tarefa, que eu guardo aqui para você.');return}
