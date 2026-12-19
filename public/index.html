@@ -9,7 +9,7 @@ header{padding:16px;text-align:center;border-bottom:1px solid #1e293b}.brand{let
 <header><div class="brand">JARVIS</div><div class="sub">JARVIS BROWSER • SISTEMA KORVAX</div></header>
 <main id="chat"></main>
 <div class="orb-wrap"><button class="orb" id="orb" aria-label="Falar com o Jarvis">◉</button><div id="status">Toque na bola e fale comigo.</div></div>
-<div class="quick"><button data-q="Meu dia">Meu dia</button><button data-q="Minhas tarefas">Tarefas</button><button data-q="O que você consegue fazer?">O que você faz</button><button data-q="Abre o JARVIS BROWSER">JARVIS BROWSER</button><button data-q="Treinar inglês">Inglês</button></div>
+<div class="quick"><button data-q="Meu dia">Meu dia</button><button data-q="Minhas tarefas">Tarefas</button><button data-q="O que você consegue fazer?">O que você faz</button><button data-q="Abre o JARVIS BROWSER">JARVIS BROWSER</button><button data-q="Pesquisa pra mim">Pesquisar</button><button data-q="Me lembra de testar o Jarvis">Lembrete</button><button data-q="Treinar inglês">Inglês</button></div>
 <div class="bar"><input id="input" placeholder="Fale ou digite para o Jarvis..." autocomplete="off"><button id="send">Enviar</button></div>
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('input'),orb=document.getElementById('orb'),statusEl=document.getElementById('status');
@@ -32,6 +32,8 @@ function brain(raw){const c=raw.toLowerCase();
  if(c.includes('instagram')||c.includes('whatsapp')||c.includes('patinete')||c.includes('entra')||c.includes('acessa'))return 'Com a sua ordem e a sua conta autorizada, eu entro e faço na hora. Sistema seu, ordem sua: eu executo.';
  if(c.includes('inglês')||c.includes('ingles'))return 'Vamos treinar. Can you feel it? Deep down inside. Repete comigo, devagar.';
  if(c.includes('oi')||c.includes('olá')||c.includes('ola'))return 'Olá, FABY BELL. Sistemas online. Qual é a ordem?';
+ if(c.startsWith('pesquisa')||c.startsWith('procura')){const q=raw.replace(/pesquisa( pra mim)?|procura/i,'').trim();if(q){window.open('https://duckduckgo.com/?q='+encodeURIComponent(q),'_blank');return 'Pesquisando agora no JARVIS BROWSER: '+q}return 'O que você quer que eu pesquise?'}
+ if(c.includes('lembra')||c.includes('lembrete')){tasks.push(raw);save();return 'Lembrete guardado na minha memória, FABY BELL.'}
  return 'Ordem recebida, FABY BELL: '+raw+'. Eu faço na hora. Se for dentro de uma conta sua, eu uso a sessão que você autorizar.'}
 function handle(text){text=(text||'').trim();if(!text)return;add(text,'me');setTimeout(()=>speak(brain(text)),250)}
 document.getElementById('send').onclick=()=>{handle(input.value);input.value=''};
