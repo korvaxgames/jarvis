@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-browser",
+  "version": "1.0.0",
+  "description": "JARVIS BROWSER — navegador próprio do Jarvis da FABY BELL",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
